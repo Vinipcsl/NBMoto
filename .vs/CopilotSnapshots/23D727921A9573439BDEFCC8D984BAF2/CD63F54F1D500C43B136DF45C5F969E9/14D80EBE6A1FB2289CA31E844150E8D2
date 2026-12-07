@@ -1,0 +1,78 @@
+﻿using OficinaMotos.Data;
+using OficinaMotos.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OficinaMotos.Repositories
+{
+    public class AtendimentoRepository
+    {
+        public List<Atendimento> ListarPorMoto(int motoId)
+        {
+            var lista = new List<Atendimento>();
+
+            using (var conn = Conexao.Criar())
+            using (var cmd = new SqlCommand(
+                @"SELECT Id, MotoId, Defeito, DataEntrada, DataSaida
+                  FROM Atendimentos WHERE MotoId = @MotoId
+                  ORDER BY DataEntrada DESC", conn))
+            {
+                cmd.Parameters.AddWithValue("@MotoId", motoId);
+                conn.Open();
+
+                using (var leitor = cmd.ExecuteReader())
+                {
+                    while (leitor.Read())
+                    {
+                        lista.Add(new Atendimento
+                        {
+                            Id = leitor.GetInt32(0),
+                            MotoId = leitor.GetInt32(1),
+                            Defeito = leitor.GetString(2),
+                            DataEntrada = leitor.GetDateTime(3),
+                            DataSaida = leitor.IsDBNull(4) ? (DateTime?)null : leitor.GetDateTime(4)
+                        });
+                    }
+                }
+            }
+            return lista;
+        }
+
+        public int Inserir(Atendimento atendimento)
+        {
+            using (var conn = Conexao.Criar())
+            using (var cmd = new SqlCommand(
+                @"INSERT INTO Atendimentos (MotoId, Defeito, DataEntrada)
+                  VALUES (@MotoId, @Defeito, @DataEntrada);
+                  SELECT CAST(SCOPE_IDENTITY() AS INT);", conn))
+            {
+                cmd.Parameters.AddWithValue("@MotoId", atendimento.MotoId);
+                cmd.Parameters.AddWithValue("@Defeito", atendimento.Defeito);
+                cmd.Parameters.AddWithValue("@DataEntrada", atendimento.DataEntrada);
+                conn.Open();
+                return (int)cmd.ExecuteScalar();
+            }
+        }
+
+        public void Atualizar(Atendimento atendimento)
+        {
+            using (var conn = Conexao.Criar())
+            using (var cmd = new SqlCommand(
+                @"UPDATE Atendimentos
+                  SET Defeito = @Defeito, DataEntrada = @DataEntrada, DataSaida = @DataSaida
+                  WHERE Id = @Id", conn))
+            {
+                cmd.Parameters.AddWithValue("@Defeito", atendimento.Defeito);
+                cmd.Parameters.AddWithValue("@DataEntrada", atendimento.DataEntrada);
+                cmd.Parameters.AddWithValue("@DataSaida", (object)atendimento.DataSaida ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@Id", atendimento.Id);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+    }
+}

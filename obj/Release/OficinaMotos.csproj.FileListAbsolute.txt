@@ -1,0 +1,12 @@
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Release\OficinaMotos.exe.config
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Release\OficinaMotos.exe
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Release\OficinaMotos.pdb
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.csproj.AssemblyReference.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.Forms.FormClientes.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.Forms.FormMotos.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.Forms.FormPrincipal.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.Properties.Resources.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.csproj.GenerateResource.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.csproj.CoreCompileInputs.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.exe
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Release\OficinaMotos.pdb

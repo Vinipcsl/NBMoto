@@ -1,0 +1,232 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using OficinaMotos.Data;
+using OficinaMotos.Models;
+using OficinaMotos.Repositories;
+using System.Windows.Forms;
+using System.Text.RegularExpressions;
+
+namespace OficinaMotos.Forms
+{
+    public partial class FormMotos : Form
+    {
+
+        private readonly MotoRepository _motoRepository = new MotoRepository();
+        private readonly AtendimentoRepository _atendimentoRepository = new AtendimentoRepository();
+        private readonly Cliente _cliente;
+        private Moto _motoAtual;
+
+
+        public FormMotos(Cliente cliente)
+        {
+            InitializeComponent();
+            _cliente = cliente;
+        }
+        private void FormMotos_Load(object sender, EventArgs e)
+        {
+            lblCliente.Text = "Cliente: " + _cliente.Nome;
+            numAno.Minimum = 1980;
+            numAno.Maximum = DateTime.Now.Year + 1;
+
+            CarregarMotos();
+            LimparCamposMoto();
+        }
+
+        private void CarregarMotos()
+        {
+            try
+            {
+                dgvMotos.DataSource = _motoRepository.ListarPorCliente(_cliente.Id);
+
+                dgvMotos.Columns["Id"].Visible = false;
+                dgvMotos.Columns["ClienteId"].Visible = false;
+                dgvMotos.Columns["Placa"].Width = 90;
+                dgvMotos.Columns["Ano"].Width = 60;
+                dgvMotos.Columns["Cor"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao carregar motos: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+    
+        }
+
+        private void LimparCamposMoto()
+        {
+            _motoAtual = null;
+            txtPlaca.Clear();
+            txtCor.Clear();
+            numAno.Value = DateTime.Now.Year;
+            dgvMotos.ClearSelection();
+            CarregarAtendimentos();
+            txtPlaca.Focus();
+        }
+
+
+
+        private void dgvMotos_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvMotos.CurrentRow == null || !dgvMotos.CurrentRow.Selected ) return;
+
+            var moto = dgvMotos.CurrentRow.DataBoundItem as Moto;
+            if (moto == null) return;
+
+            _motoAtual = moto;
+            txtPlaca.Text = moto.Placa;
+            txtCor.Text = moto.Cor;
+            numAno.Value = Math.Max(numAno.Minimum, Math.Min(numAno.Maximum, moto.Ano));
+
+            CarregarAtendimentos();
+
+        }
+        
+
+        private void btnNovo_Click(object sender, EventArgs e)
+        {
+            LimparCamposMoto();
+        }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            string placa = txtPlaca.Text.Trim().ToUpper().Replace("-", "");
+
+            if (!Regex.IsMatch(placa, @"^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$"))
+            {
+                MessageBox.Show("Placa inválida. O formato correto é ABC1234 ou ABC1D23.", "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtPlaca.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtCor.Text))
+            {
+                MessageBox.Show("A cor da moto não pode ser vazia.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtCor.Focus();
+                return;
+            }
+
+            try
+            {
+                if (_motoAtual == null)
+                {
+                    _motoRepository.Inserir(new Moto
+                    {
+                        ClienteId = _cliente.Id,
+                        Placa = placa,
+                        Ano = (int)numAno.Value,
+                        Cor = txtCor.Text.Trim(),
+                        Modelo = ""
+                    });
+                }
+                else
+                {
+                    _motoAtual.Placa = placa;
+                    _motoAtual.Ano = (int)numAno.Value;
+                    _motoAtual.Cor = txtCor.Text.Trim();
+                    _motoRepository.Atualizar(_motoAtual);
+                }
+                CarregarMotos();
+                LimparCamposMoto();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao salvar moto: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            if (_motoAtual == null)
+            {
+                MessageBox.Show("Selecione uma moto para excluir.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var resposta = MessageBox.Show($"Tem certeza que deseja excluir a moto com placa {_motoAtual.Placa}?",
+                "Confirmação", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (resposta == DialogResult.No) return;
+
+            try
+                {
+                _motoRepository.Excluir(_motoAtual.Id);
+                CarregarMotos();
+                LimparCamposMoto();
+
+            }
+            catch
+            {
+                MessageBox.Show("Erro ao excluir moto.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+        private void CarregarAtendimentos()
+        {
+            bool temMotoSelecionada = _motoAtual != null;
+            txtDefeito.Enabled = temMotoSelecionada;
+            btnRegistrarDefeito.Enabled = temMotoSelecionada;
+
+            if (!temMotoSelecionada)
+            {
+                dgvAtendimentos.DataSource = null;
+                return;
+            }
+
+            try
+            {
+                dgvAtendimentos.DataSource = _atendimentoRepository.ListarPorMoto(_motoAtual.Id);
+
+                dgvAtendimentos.Columns["Id"].Visible = false;
+                dgvAtendimentos.Columns["MotoId"].Visible = false;
+                dgvAtendimentos.Columns["DataEntrada"].HeaderText = "Data de Entrada";
+                dgvAtendimentos.Columns["DataEntrada"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                dgvAtendimentos.Columns["DataEntrada"].Width = 100;
+                dgvAtendimentos.Columns["DataSaida"].Width = 100;
+                dgvAtendimentos.Columns["DataSaida"].HeaderText = "Data de Saída";
+                dgvAtendimentos.Columns["DataSaida"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                dgvAtendimentos.Columns["Descricao"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao carregar atendimentos: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void btnRegistrarDefeito_Click(object sender, EventArgs e)
+        {
+            if (_motoAtual == null) return;
+
+            if (string.IsNullOrWhiteSpace(txtDefeito.Text))
+            {
+                MessageBox.Show("A descrição do defeito não pode ser vazia.", "Erro", 
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtDefeito.Focus();
+                return;
+            }
+
+            try
+            {
+                _atendimentoRepository.Inserir(new Atendimento
+                {
+                    MotoId = _motoAtual.Id,
+                    DataEntrada = DateTime.Now,
+                    DataSaida = null,
+                    Defeito = txtDefeito.Text.Trim()
+                });
+                CarregarAtendimentos();
+                txtDefeito.Clear();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao registrar defeito: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        
+        }
+    }
+
+}

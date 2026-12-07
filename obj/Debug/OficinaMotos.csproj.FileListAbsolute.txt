@@ -1,0 +1,12 @@
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Debug\OficinaMotos.exe.config
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Debug\OficinaMotos.exe
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Debug\OficinaMotos.pdb
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.csproj.AssemblyReference.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Properties.Resources.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.csproj.GenerateResource.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.csproj.CoreCompileInputs.cache
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.exe
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.pdb
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormClientes.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormPrincipal.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormMotos.resources

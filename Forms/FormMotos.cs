@@ -142,7 +142,7 @@ namespace OficinaMotos.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Erro ao salvar moto: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TratadorErros.Exibir(ex);
             }
         }
 
@@ -166,9 +166,23 @@ namespace OficinaMotos.Forms
                 LimparCamposMoto();
 
             }
-            catch
+            catch (SqlException ex)
             {
-                MessageBox.Show("Erro ao excluir moto.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show(
+                        "Esta moto possui atendimentos registrados e por isso não pode ser excluída.\n\n" +
+                        "O histórico de ordens de serviço é mantido para consulta.",
+                        "Não foi possível excluir", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    TratadorErros.Exibir(ex);
+                }
+            }
+            catch (Exception ex)
+            {
+                TratadorErros.Exibir(ex);
             }
         }
 
@@ -230,12 +244,13 @@ namespace OficinaMotos.Forms
                     DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy" }
                 });
 
+
                 dgvAtendimentos.Columns.Add(new DataGridViewTextBoxColumn
                 {
-                    Name = "Situacao",
-                    DataPropertyName = "Situacao",
-                    HeaderText = "Situação",
-                    Width = 110
+                    Name = "ServicosRealizados",
+                    DataPropertyName = "ServicosRealizados",
+                    HeaderText = "Serviços realizados",
+                    AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
                 });
 
 
@@ -243,7 +258,7 @@ namespace OficinaMotos.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Erro ao carregar atendimentos: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TratadorErros.Exibir(ex);
             }
             finally
             {
@@ -277,7 +292,7 @@ namespace OficinaMotos.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Erro ao registrar defeito: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TratadorErros.Exibir(ex);
             }
 
         
@@ -327,8 +342,7 @@ namespace OficinaMotos.Forms
             }
             catch (SqlException ex)
             {
-                MessageBox.Show($"Erro ao concluir atendimento: {ex.Message}", "Erro",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+               TratadorErros.Exibir(ex);
 
             };
 
@@ -349,24 +363,27 @@ namespace OficinaMotos.Forms
 
             try
             {
-                OrdemServico ordemServico = _atendimentoRepository.ObterOrdemServico(atendimentoSelecionado.Id);
-
-                if (ordemServico == null)
+                if (!string.IsNullOrWhiteSpace(txtServicos.Text))
                 {
-                    MessageBox.Show("Não foi possível gerar a ordem de serviço.", "Erro",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    _atendimentoRepository.SalvarServicos(atendimentoSelecionado.Id, txtServicos.Text);
+                }
+
+                OrdemServico os = _atendimentoRepository.ObterOrdemServico(atendimentoSelecionado.Id);
+
+                if (os == null)
+                {
+                    MessageBox.Show("Atendimento não encontrado.", "Atenção",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                new OrdemServicoImpressao(ordemServico).MostrarPrevia();
+                new OrdemServicoImpressao(os).MostrarPrevia();
+            }
+            catch (SqlException ex)
+            {
+                TratadorErros.Exibir(ex);
             }
 
-            catch
-            {
-                MessageBox.Show("Erro ao gerar ordem de serviço.", "Erro", 
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            
 
         }
        
@@ -386,7 +403,8 @@ namespace OficinaMotos.Forms
 
         private void dgvAtendimentos_RowStateChanged(object sender, DataGridViewRowStateChangedEventArgs e)
         {
-
+            var atendimento = dgvAtendimentos.CurrentRow?.DataBoundItem as Atendimento;
+            txtServicos.Text = atendimento?.ServicosRealizados ?? "";
         }
     }
 

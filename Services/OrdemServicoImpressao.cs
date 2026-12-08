@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Configuration;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
+using System.IO;
 using System.Windows.Forms;
 using OficinaMotos.Models;
 
@@ -31,6 +33,21 @@ namespace OficinaMotos.Services
             }
         }
 
+        private Image CarregarLogo()
+        {
+            try
+            {
+                string nomeArquivo = ConfigurationManager.AppSettings["LogoOficina"] ?? "Sem título.png";
+                string caminho = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, nomeArquivo);
+
+                return File.Exists(caminho) ? Image.FromFile(caminho) : null;
+            }
+            catch (Exception)
+            {
+                return null; // a logo é opcional: se der problema, a OS sai sem ela
+            }
+        }
+
         // O Windows chama este método para "pintar" a página.
         private void Desenhar(object sender, PrintPageEventArgs e)
         {
@@ -39,7 +56,8 @@ namespace OficinaMotos.Services
             float y = e.MarginBounds.Top;
             float largura = e.MarginBounds.Width;
 
-            string nomeOficina = ConfigurationManager.AppSettings["NomeOficina"] ?? "Oficina de Motos";
+            string nomeOficina = ConfigurationManager.AppSettings["NomeOficina"] ?? "NB Oficina de Motos";
+            string enderecoOficina = ConfigurationManager.AppSettings["EnderecoOficina"] ?? "";
             string telefoneOficina = ConfigurationManager.AppSettings["TelefoneOficina"] ?? "";
 
             using (var fTitulo = new Font("Arial", 18, FontStyle.Bold))
@@ -65,15 +83,53 @@ namespace OficinaMotos.Services
                 }
 
                 // ---- Cabeçalho ----
-                g.DrawString(nomeOficina, fTitulo, Brushes.Black, x, y);
-                y += fTitulo.GetHeight(g) + 2;
-                g.DrawString("Telefone: " + telefoneOficina, fTexto, Brushes.Black, x, y);
-                y += fTexto.GetHeight(g) + 10;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
-                g.DrawString("ORDEM DE SERVIÇO Nº " + _os.Numero.ToString("D6"),
-                    fSecao, Brushes.Black, x, y);
-                y += fSecao.GetHeight(g) + 4;
-                Campo("Entrada:", _os.DataEntrada.ToString("dd/MM/yyyy HH:mm"));
+                float topoCabecalho = y;
+                float alturaLogo = 0;
+                float larguraLogo = 0;
+
+                Image logo = CarregarLogo();
+                if (logo != null)
+                {
+                    using (logo)
+                    {
+                        float maxLargura = 300;   // aumente estes dois valores para uma logo maior
+                        float maxAltura = 140;
+
+                        float escala = Math.Min(maxLargura / logo.Width, maxAltura / logo.Height);
+                        larguraLogo = logo.Width * escala;
+                        alturaLogo = logo.Height * escala;
+
+                        g.DrawImage(logo, x, topoCabecalho, larguraLogo, alturaLogo);
+                    }
+                }
+
+                // O texto começa à direita da logo (ou na margem, se não houver logo).
+                float xTexto = larguraLogo > 0 ? x + larguraLogo + 15 : x;
+                float larguraTexto = x + largura - xTexto;
+
+                // Escreve uma linha do cabeçalho, quebrando o texto se for comprido.
+                void EscreverCabecalho(string texto, Font fonte)
+                {
+                    SizeF tamanho = g.MeasureString(texto, fonte, (int)larguraTexto);
+                    g.DrawString(texto, fonte, Brushes.Black,
+                        new RectangleF(xTexto, y, larguraTexto, tamanho.Height));
+                    y += tamanho.Height + 2;
+                }
+
+                EscreverCabecalho(nomeOficina, fTitulo);
+                EscreverCabecalho("Telefone: " + telefoneOficina, fTexto);
+
+                if (!string.IsNullOrWhiteSpace(enderecoOficina))
+                {
+                    EscreverCabecalho("Endereço: " + enderecoOficina, fTexto);
+                }
+
+                y += 8;
+
+                // Garante que o título da OS comece abaixo da logo, se ela for mais alta que o texto.
+                y = Math.Max(y, topoCabecalho + alturaLogo + 8);
 
                 // ---- Cliente ----
                 Secao("CLIENTE");
@@ -94,10 +150,27 @@ namespace OficinaMotos.Services
                     new RectangleF(x + 4, y + 4, largura - 8, 82));
                 y += 100;
 
-                // ---- Serviços realizados (em branco, para preencher à mão) ----
+                // ---- Serviços realizados ----
                 Secao("SERVIÇOS REALIZADOS / OBSERVAÇÕES");
-                g.DrawRectangle(caneta, x, y, largura, 150);
-                y += 160;
+                float alturaServicos = 150;
+                g.DrawRectangle(caneta, x, y, largura, alturaServicos);
+
+                if (!string.IsNullOrWhiteSpace(_os.ServicosRealizados))
+                {
+                    g.DrawString(_os.ServicosRealizados, fTexto, Brushes.Black,
+                        new RectangleF(x + 4, y + 4, largura - 8, alturaServicos - 8));
+                }
+                else
+                {
+                    using (var pauta = new Pen(Color.Gray, 0.5f))
+                    {
+                        for (float linhaY = y + 25; linhaY < y + alturaServicos; linhaY += 25)
+                        {
+                            g.DrawLine(pauta, x + 4, linhaY, x + largura - 4, linhaY);
+                        }
+                    }
+                }
+                y += alturaServicos + 10;
 
                 // ---- Situação ----
                 string saida = _os.DataSaida.HasValue

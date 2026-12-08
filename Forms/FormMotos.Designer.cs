@@ -66,7 +66,7 @@ namespace OficinaMotos.Forms
             this.dgvMotos.Name = "dgvMotos";
             this.dgvMotos.ReadOnly = true;
             this.dgvMotos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvMotos.Size = new System.Drawing.Size(575, 212);
+            this.dgvMotos.Size = new System.Drawing.Size(618, 212);
             this.dgvMotos.TabIndex = 0;
             this.dgvMotos.SelectionChanged += new System.EventHandler(this.dgvMotos_SelectionChanged);
             // 
@@ -188,7 +188,7 @@ namespace OficinaMotos.Forms
             this.dgvAtendimentos.Name = "dgvAtendimentos";
             this.dgvAtendimentos.ReadOnly = true;
             this.dgvAtendimentos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvAtendimentos.Size = new System.Drawing.Size(575, 278);
+            this.dgvAtendimentos.Size = new System.Drawing.Size(618, 278);
             this.dgvAtendimentos.TabIndex = 17;
             this.dgvAtendimentos.RowStateChanged += new System.Windows.Forms.DataGridViewRowStateChangedEventHandler(this.dgvAtendimentos_RowStateChanged);
             // 

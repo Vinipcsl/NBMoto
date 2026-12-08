@@ -10,3 +10,4 @@ C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.pdb
 C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormClientes.resources
 C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormPrincipal.resources
 C:\Users\Vinicius\source\repos\OficinaMotos\obj\Debug\OficinaMotos.Forms.FormMotos.resources
+C:\Users\Vinicius\source\repos\OficinaMotos\bin\Debug\Sem título.png

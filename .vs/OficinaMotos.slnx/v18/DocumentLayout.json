@@ -3,24 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\services\\ordemservicoimpressao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:services\\ordemservicoimpressao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\repositories\\atendimentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:repositories\\atendimentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:forms\\formmotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\repositories\\atendimentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:repositories\\atendimentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\forms\\formmotos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:forms\\formmotos.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|c:\\users\\vinicius\\source\\repos\\oficinamotos\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{12478619-F7F3-4412-83ED-F2382A2CAB15}|OficinaMotos.csproj|solutionrelative:app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,17 +34,59 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "OrdemServicoImpressao.cs",
+              "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Services\\OrdemServicoImpressao.cs",
+              "RelativeDocumentMoniker": "Services\\OrdemServicoImpressao.cs",
+              "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Services\\OrdemServicoImpressao.cs",
+              "RelativeToolTip": "Services\\OrdemServicoImpressao.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAcwGEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T22:56:34.248Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "App.config",
+              "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\App.config",
+              "RelativeDocumentMoniker": "App.config",
+              "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\App.config",
+              "RelativeToolTip": "App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-07T22:29:16.708Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AtendimentoRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\AtendimentoRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\AtendimentoRepository.cs",
+              "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\AtendimentoRepository.cs",
+              "RelativeToolTip": "Repositories\\AtendimentoRepository.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAwwJMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T22:09:30.404Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "ClienteRepository.cs",
               "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\ClienteRepository.cs",
               "RelativeDocumentMoniker": "Repositories\\ClienteRepository.cs",
               "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\ClienteRepository.cs",
               "RelativeToolTip": "Repositories\\ClienteRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAcAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T23:53:35.823Z",
               "EditorCaption": "",
@@ -48,35 +94,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "FormMotos.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Forms\\FormMotos.Designer.cs",
-              "RelativeDocumentMoniker": "Forms\\FormMotos.Designer.cs",
-              "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Forms\\FormMotos.Designer.cs",
-              "RelativeToolTip": "Forms\\FormMotos.Designer.cs",
-              "ViewState": "AgIAADUBAAAAAAAAAADwv0MBAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T23:46:28.675Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "AtendimentoRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\AtendimentoRepository.cs",
-              "RelativeDocumentMoniker": "Repositories\\AtendimentoRepository.cs",
-              "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Repositories\\AtendimentoRepository.cs",
-              "RelativeToolTip": "Repositories\\AtendimentoRepository.cs",
-              "ViewState": "AgIAAFYAAAAAAAAAAAAwwBoAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T16:25:43.982Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "FormMotos.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Forms\\FormMotos.cs",
               "RelativeDocumentMoniker": "Forms\\FormMotos.cs",
@@ -89,13 +107,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "FormMotos.cs",
               "DocumentMoniker": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Forms\\FormMotos.cs",
               "RelativeDocumentMoniker": "Forms\\FormMotos.cs",
               "ToolTip": "C:\\Users\\Vinicius\\source\\repos\\OficinaMotos\\Forms\\FormMotos.cs",
               "RelativeToolTip": "Forms\\FormMotos.cs",
-              "ViewState": "AgIAAGwBAAAAAAAAAAAAwIQBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAC0BAAAAAAAAAAAqwHABAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T18:12:56.755Z",
               "EditorCaption": "",

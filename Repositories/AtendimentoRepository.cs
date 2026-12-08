@@ -18,8 +18,8 @@ namespace OficinaMotos.Repositories
             using (var conn = Conexao.Criar())
             using (var cmd = new SqlCommand(
                 @"SELECT Id, MotoId, Defeito, DataEntrada, DataSaida, ServicosRealizados
-                    FROM Atendimentos WHERE MotoId = @MotoId
-                     ORDER BY DataEntrada DESC", conn))
+          FROM Atendimentos WHERE MotoId = @MotoId
+          ORDER BY DataEntrada DESC", conn))
             {
                 cmd.Parameters.AddWithValue("@MotoId", motoId);
                 conn.Open();
@@ -80,10 +80,10 @@ namespace OficinaMotos.Repositories
         {
             using (var conn = Conexao.Criar())
             using (var cmd = new SqlCommand(
-                @"UPDATE Atendimentos
-          SET DataSaida = GETDATE(),
-              ServicosRealizados = @Servicos
-          WHERE Id = @Id AND DataSaida IS NULL", conn))
+                    @"UPDATE Atendimentos
+              SET DataSaida = GETDATE(),
+                  ServicosRealizados = @Servicos
+              WHERE Id = @Id AND DataSaida IS NULL", conn))
             {
                 cmd.Parameters.AddWithValue("@Id", id);
                 cmd.Parameters.AddWithValue("@Servicos",
@@ -99,12 +99,13 @@ namespace OficinaMotos.Repositories
             using (var conn = Conexao.Criar())
             using (var cmd = new SqlCommand(
                 @"SELECT a.Id, a.Defeito, a.DataEntrada, a.DataSaida,
-                 m.Placa, m.Ano, m.Cor,
-                 c.Nome, c.Telefone, c.Endereco
-          FROM Atendimentos a
-          INNER JOIN Motos m    ON m.Id = a.MotoId
-          INNER JOIN Clientes c ON c.Id = m.ClienteId
-          WHERE a.Id = @Id", conn))
+                     m.Placa, m.Ano, m.Cor,
+                     c.Nome, c.Telefone, c.Endereco,
+                     a.ServicosRealizados
+              FROM Atendimentos a
+              INNER JOIN Motos m    ON m.Id = a.MotoId
+              INNER JOIN Clientes c ON c.Id = m.ClienteId
+              WHERE a.Id = @Id", conn))
             {
                 cmd.Parameters.AddWithValue("@Id", atendimentoId);
                 conn.Open();
@@ -125,7 +126,7 @@ namespace OficinaMotos.Repositories
                         ClienteNome = leitor.GetString(7),
                         ClienteTelefone = leitor.GetString(8),
                         ClienteEndereco = leitor.IsDBNull(9) ? "" : leitor.GetString(9),
-                         ServicosRealizados = leitor.IsDBNull(10) ? "" : leitor.GetString(10)
+                        ServicosRealizados = leitor.IsDBNull(10) ? "" : leitor.GetString(10)
                     };
                 }
             }

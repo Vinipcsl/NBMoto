@@ -62,7 +62,7 @@
             this.btnNovo.Name = "btnNovo";
             this.btnNovo.Size = new System.Drawing.Size(137, 55);
             this.btnNovo.TabIndex = 1;
-            this.btnNovo.Text = "Novo";
+            this.btnNovo.Text = "Limpar";
             this.btnNovo.UseVisualStyleBackColor = true;
             this.btnNovo.Click += new System.EventHandler(this.btnNovo_Click);
             // 
